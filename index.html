@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevToolkit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>DevToolkit</h1>
+            <nav class="tab-nav">
+                <button class="tab-btn active" data-tab="json-formatter">JSON Форматтер</button>
+                <button class="tab-btn" data-tab="log-analyzer">Анализатор логов</button>
+                <button class="tab-btn" data-tab="timestamp">Timestamp</button>
+            </nav>
+        </header>
+
+        <main class="app-content">
+            <!-- JSON Форматтер -->
+            <section id="json-formatter" class="tab-content active">
+                <div class="toolbar">
+                    <button id="format-btn" class="tool-btn primary">Форматировать</button>
+                    <button id="compact-btn" class="tool-btn">Сжать в одну строку</button>
+                    <button id="copy-btn" class="tool-btn">Копировать</button>
+                </div>
+                <div class="input-container">
+                    <textarea id="json-input" placeholder="Вставьте JSON здесь..."></textarea>
+                </div>
+                <div class="output-container">
+                    <div id="json-output" class="output-syntax"></div>
+                    <div id="json-error" class="error-message"></div>
+                </div>
+            </section>
+
+            <!-- Анализатор логов -->
+            <section id="log-analyzer" class="tab-content">
+                <div class="toolbar">
+                    <div class="filter-group">
+                        <label><input type="checkbox" id="filter-error" checked> ERROR</label>
+                        <label><input type="checkbox" id="filter-warn" checked> WARN</label>
+                        <label><input type="checkbox" id="filter-info" checked> INFO</label>
+                    </div>
+                    <input type="text" id="search-input" placeholder="Поиск по тексту..." class="search-input">
+                </div>
+                <div class="input-container">
+                    <textarea id="log-input" placeholder="Вставьте логи здесь..."></textarea>
+                </div>
+                <div class="output-container">
+                    <div id="log-output" class="output-syntax"></div>
+                    <div class="stats">
+                        <span id="log-count">Найдено строк: 0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Timestamp -->
+            <section id="timestamp" class="tab-content">
+                <div class="toolbar">
+                    <select id="unix-unit" class="select-input">
+                        <option value="seconds">Секунды</option>
+                        <option value="milliseconds">Миллисекунды</option>
+                    </select>
+                </div>
+                <div class="input-container">
+                    <input type="text" id="unix-input" placeholder="Unix timestamp (Unix время)">
+                </div>
+                <div class="output-container">
+                    <div id="timestamp-output" class="output-syntax"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
